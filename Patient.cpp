@@ -69,11 +69,9 @@ bool Patient::IsDischarged()
 
 std::string Patient::Patient_Status()
 {
-    size_t index0, index1;
-    Diagnosis.find("critical")
-    if (Diagnosis == "critical") {
+    if (Diagnosis.find("critical") != std::string::npos || Diagnosis.find("Critical") != std::string::npos) {
         return "Critical";
-    } else if (Diagnosis == "moderate") {
+    } else if (Diagnosis.find("moderate") != std::string::npos || Diagnosis.find("Moderate") != std::string::npos) {
         return "Moderate";
     } else {
         return "Stable";
