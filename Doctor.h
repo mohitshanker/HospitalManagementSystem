@@ -7,11 +7,11 @@ class Doctor{
 
 private:
 
-    long doctorID; // doctor ID, constant(never changes)
+    long doctorID; // doctor ID
     std::string docFirstName; //doctor first name
     std::string docLastName; //doctor last name
     std::string specialty; 
-    int YearsOfExperience;
+    int yearsOfExperience;
     double baseSalary;
     double performanceBonus;  //percentage from 0 to 1
 
@@ -21,13 +21,13 @@ public:
 
     //getter for doctorID
     long getDoctorID() const;
-    void setDoctorID(long& newDoctorID);
+    void setDoctorID(long newDoctorID);
 
     //getters and setters for Doctor first and last names
     std::string getDocFirstName() const;
     void setDocFirstName(const std::string& newDocFirstname);
 
-    std::string getDocLastname() const;
+    std::string getDocLastName() const;
     void setDocLastName(const std::string& newDocLastName);
 
     //getter and setter for specialty
@@ -36,7 +36,7 @@ public:
 
     //gette and setter for years of experience 
     int getYearsOfExperience() const;
-    void setYearsOfExpereince(int updatedYearsOfExperience);
+    void setYearsOfExperience(int updatedYearsOfExperience);
     
     //getter and setter for base salary
     double getBaseSalary() const;
