@@ -66,3 +66,21 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# macOS
+.DS_Store
+
+# Compiled executables with no extension (e.g. g++ main.cpp -o main)
+main
+hospital
+
+# Mac debug symbols
+*.dSYM/
+
+# VS Code settings (personal)
+.vscode/
+
+# Linux
+*~
+core
+.directory
