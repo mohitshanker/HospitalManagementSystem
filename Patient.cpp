@@ -2,19 +2,8 @@
 
 // Constructor
 
-Patient::Patient(std::string a, std::string b, std::string c, std::string d, std::string e, 
-std::string f, std::string g, long int h, long int i);
-{
-    std::string First_Name = a;
-    std::string Last_Name = b;
-    long int ID = h;
-    long int Doctor_ID = i;
-    std::string Birthdate = c;
-    std::string Blood = d;
-    std::string Diagnosis = e;
-    std::string Admission = f;
-    std::string Discharge = g;
-}
+Patient::Patient(std::string a, std::string b, std::string c, std::string d, std::string e, std::string f, std::string g, long int h, long int i) 
+: First_Name(a), Last_Name(b), ID(h), Doctor_ID(i), Birthdate(c), Blood(d), Diagnosis(e), Admission(f), Discharge(g) {}
 
 // Getters
 
