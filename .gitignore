@@ -84,3 +84,6 @@ hospital
 *~
 core
 .directory
+
+# Local test files
+test_*.cpp
