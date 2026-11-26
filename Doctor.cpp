@@ -20,7 +20,7 @@ long Doctor::getDoctorID()const {
 }
 
 void Doctor::setDoctorID(long newDoctorID){
-    if(newDoctorID<00000000 || newDoctorID > 99999999)
+    if(newDoctorID<10000000 || newDoctorID > 99999999)
         throw invalid_argument("Doctor ID must be an 8-digit number");
     doctorID = newDoctorID;
 }
@@ -61,7 +61,7 @@ int Doctor::getYearsOfExperience() const{
 
 void Doctor::setYearsOfExperience(int updatedYearsOfExperience){
     if(updatedYearsOfExperience<0)
-        throw invalid_argument("years of expereince cannot be negative");
+        throw invalid_argument("years of experience cannot be negative");
     yearsOfExperience = updatedYearsOfExperience;
 }
 
@@ -72,7 +72,7 @@ double Doctor::getBaseSalary()const{
 
 void Doctor::setBaseSalary(double newBaseSalary){
     if(newBaseSalary < 0)
-        throw invalid_argument("base salary cannnot be negative");
+        throw invalid_argument("base salary cannot be negative");
     baseSalary = newBaseSalary;
 }
 
@@ -95,7 +95,7 @@ void Doctor::Print_Doctor_Info() const{
     cout<<"Doctor ID: "<<doctorID<<endl;
     cout<<"Doctor name: "<<docFirstName<<" "<<docLastName<<endl;
     cout<<"Specialty: "<<specialty<<endl;
-    cout<<"Years of expereince: "<<yearsOfExperience<<endl;
+    cout<<"Years of experience: "<<yearsOfExperience<<endl;
     cout<<fixed<<setprecision(2);
     cout<<"Base Salary: $"<<baseSalary<<endl;
     cout<<"Performance bonus: "<<performanceBonus * 100<<"%"<<endl;
