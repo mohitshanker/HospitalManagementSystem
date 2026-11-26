@@ -20,6 +20,8 @@ long Doctor::getDoctorID()const {
 }
 
 void Doctor::setDoctorID(long newDoctorID){
+    if(newDoctorID<00000000 || newDoctorID > 99999999)
+        throw invalid_argument("Doctor ID must be an 8-digit number");
     doctorID = newDoctorID;
 }
 
@@ -58,6 +60,8 @@ int Doctor::getYearsOfExperience() const{
 }
 
 void Doctor::setYearsOfExperience(int updatedYearsOfExperience){
+    if(updatedYearsOfExperience<0)
+        throw invalid_argument("years of expereince cannot be negative");
     yearsOfExperience = updatedYearsOfExperience;
 }
 
@@ -67,6 +71,8 @@ double Doctor::getBaseSalary()const{
 }
 
 void Doctor::setBaseSalary(double newBaseSalary){
+    if(newBaseSalary < 0)
+        throw invalid_argument("base salary cannnot be negative");
     baseSalary = newBaseSalary;
 }
 
