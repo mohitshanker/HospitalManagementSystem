@@ -48,7 +48,7 @@ public:
 
    double Calculate_Compensation() const;
 
-   void Print_Employee_Info() const;
+   void Print_Doctor_Info() const;
 
 };
 #endif

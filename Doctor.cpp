@@ -1,9 +1,17 @@
 #include "Doctor.h"
+#include <iomanip>
 #include <iostream>
 using namespace std;
 
-Doctor::Doctor(long id, const std::string& fn, const std::string& ln, const std::string& special, int y, double bs, double pb): 
-    doctorID(id), docFirstName(fn), docLastName(ln), specialty(special), yearsOfExperience(y), baseSalary(bs), performanceBonus(pb){}
+Doctor::Doctor(long id, const std::string& fn, const std::string& ln, const std::string& special, int y, double bs, double pb){ //constructor written in non list way because they require validation so we use setters
+    setDoctorID(id);
+    setDocFirstName(fn);
+    setDocLastName(ln);
+    setSpecialty(special);
+    setYearsOfExperience(y);
+    setBaseSalary(bs);
+    setPerformanceBonus(pb);
+}
 
 //for id
 long Doctor::getDoctorID()const {
@@ -68,4 +76,18 @@ double Doctor::getPerformanceBonus() const{
 
 void Doctor::setPerformanceBonus(double newPerformanceBonus){
     performanceBonus = newPerformanceBonus;
+}
+
+double Doctor::Calculate_Compensation()const {
+    return baseSalary * (1 + performanceBonus);
+}
+
+void Doctor::Print_Doctor_Info() const{
+    cout<<"Doctor ID: "<<doctorID<<endl;
+    cout<<"Doctor name: "<<docFirstName<<" "<<docLastName<<endl;
+    cout<<"Specialty: "<<specialty<<endl;
+    cout<<"Years of expereince: "<<yearsOfExperience<<endl;
+    cout<<fixed<<setprecision(2);
+    cout<<"Base Salary: $"<<baseSalary<<endl;
+    cout<<"Performance bonus: "<<performanceBonus * 100<<"%"<<endl;
 }
