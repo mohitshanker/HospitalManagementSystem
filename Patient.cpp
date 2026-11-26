@@ -31,19 +31,91 @@ void Patient::setFirst_Name(std::string a) {First_Name = a;}
 
 void Patient::setLast_Name(std::string b) {Last_Name = b;}
 
-void Patient::setID(long int h) {ID = h;}
+void Patient::setID(long int h)
+{
+    if (h < 10000000 || h > 99999999) {
+        throw "Patient ID is not 8 integers.";
+    }
+    ID = h;
+}
 
-void Patient::setDoctor_ID(long int i) {Doctor_ID = i;}
+void Patient::setDoctor_ID(long int i)
+{
+    if (i < 10000000 || i > 99999999) {
+        throw "Doctor ID is not 8 integers.";
+    }
+    Doctor_ID = i;
+}
 
-void Patient::setBirthdate(std::string c) {Birthdate = c;}
+void Patient::setBirthdate(std::string c)
+{
+    if (c.size() < 8 || c.size() > 8) {
+        throw "Birthdate does not respect YYYYMMDD format.";
+    }
+    if ((c[4] != "0" && c[4] != "1") || (c[4] == "1" && c[5] != "0" && c[5] != "1" && c[5] != "2")) {
+        throw "Month value is out of range.";
+    }
+    if (c[4] == "0" && c[5] == "2" && c[6] != "0" && c[6] != "1" && c[6] != "2") {
+        throw "February does not have more than 29 days.";
+    }
+    if ((c[5] == "4" || c[5] == "6" || c[5] == "9" || (c[4] == "1" && c[5] == "1")) && c[6] == "3" && c[7] == "1") {
+        throw "These months have don't have 31 days.";
+    }
+    if (((c[4] == "0" && c[5] == "1") || c[5] == "3" || c[5] == "5" || c[5] == "7" || c[5] == "8" || (c[4] == "1" && c[5] == "0") || (c[4] == "1" && c[5] == "2")) && c[6] == "3" && c[7] == "0") {
+        throw "These months have don't have 30 days.";
+    }
+    Birthdate = c;
+}
 
-void Patient::setBlood(std::string d) {Blood = d;}
+void Patient::setBlood(std::string d)
+{
+    if (d != "A+" && d != "A-" && d != "B+" && d != "B-" && d != "AB+" && d != "AB-" && d != "O+" && d != "O-") {
+        throw "Wrong blood type.";
+    }
+    Blood = d;
+}
 
 void Patient::setDiagnosis(std::string e) {Diagnosis = e;}
 
-void Patient::setAdmission(std::string f) {Admission = f;}
+void Patient::setAdmission(std::string f)
+{
+    if (c.size() < 8 || c.size() > 8) {
+        throw "Birthdate does not respect YYYYMMDD format.";
+    }
+    if ((c[4] != "0" && c[4] != "1") || (c[4] == "1" && c[5] != "0" && c[5] != "1" && c[5] != "2")) {
+        throw "Month value is out of range.";
+    }
+    if (c[4] == "0" && c[5] == "2" && c[6] != "0" && c[6] != "1" && c[6] != "2") {
+        throw "February does not have more than 29 days.";
+    }
+    if ((c[5] == "4" || c[5] == "6" || c[5] == "9" || (c[4] == "1" && c[5] == "1")) && c[6] == "3" && c[7] == "1") {
+        throw "These months have don't have 31 days.";
+    }
+    if (((c[4] == "0" && c[5] == "1") || c[5] == "3" || c[5] == "5" || c[5] == "7" || c[5] == "8" || (c[4] == "1" && c[5] == "0") || (c[4] == "1" && c[5] == "2")) && c[6] == "3" && c[7] == "0") {
+        throw "These months have don't have 30 days.";
+    }
+    Admission = f;
+}
 
-void Patient::setDischarge(std::string g) {Discharge = g;}
+void Patient::setDischarge(std::string g)
+{
+    if (c.size() < 8 || c.size() > 8) {
+        throw "Birthdate does not respect YYYYMMDD format.";
+    }
+    if ((c[4] != "0" && c[4] != "1") || (c[4] == "1" && c[5] != "0" && c[5] != "1" && c[5] != "2")) {
+        throw "Month value is out of range.";
+    }
+    if (c[4] == "0" && c[5] == "2" && c[6] != "0" && c[6] != "1" && c[6] != "2") {
+        throw "February does not have more than 29 days.";
+    }
+    if ((c[5] == "4" || c[5] == "6" || c[5] == "9" || (c[4] == "1" && c[5] == "1")) && c[6] == "3" && c[7] == "1") {
+        throw "These months have don't have 31 days.";
+    }
+    if (((c[4] == "0" && c[5] == "1") || c[5] == "3" || c[5] == "5" || c[5] == "7" || c[5] == "8" || (c[4] == "1" && c[5] == "0") || (c[4] == "1" && c[5] == "2")) && c[6] == "3" && c[7] == "0") {
+        throw "These months have don't have 30 days.";
+    }
+    Discharge = g;
+}
 
 // Special Functions
 
