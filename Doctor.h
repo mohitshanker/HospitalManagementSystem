@@ -17,7 +17,7 @@ private:
 
 public:
 
-    Doctor(long id, const std::string& fn, const std::string& ln, std::string special, int y, double bs, double pb);
+    Doctor(long id, const std::string& fn, const std::string& ln, const std::string& special, int y, double bs, double pb);
 
     //getter for doctorID
     long getDoctorID() const;
@@ -25,7 +25,7 @@ public:
 
     //getters and setters for Doctor first and last names
     std::string getDocFirstName() const;
-    void setDocFirstName(const std::string& newDocFirstname);
+    void setDocFirstName(const std::string& newDocFirstName);
 
     std::string getDocLastName() const;
     void setDocLastName(const std::string& newDocLastName);
