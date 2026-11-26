@@ -1,5 +1,6 @@
 #include "Doctor.h"
 #include <iomanip>
+#include <stdexcept>
 #include <iostream>
 using namespace std;
 
@@ -75,6 +76,8 @@ double Doctor::getPerformanceBonus() const{
 }
 
 void Doctor::setPerformanceBonus(double newPerformanceBonus){
+    if (newPerformanceBonus<0 || newPerformanceBonus>1)
+        throw invalid_argument("Performance bonus must be between 0 and 1");
     performanceBonus = newPerformanceBonus;
 }
 
