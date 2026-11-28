@@ -23,15 +23,15 @@ public:
 
     // Getters
 
-    std::string getFirst_Name();
-    std::string getLast_Name();
-    long int getID();
-    long int getDoctor_ID();
-    std::string getBirthdate();
-    std::string getBlood();
-    std::string getDiagnosis();
-    std::string getAdmission();
-    std::string getDischarge();
+    std::string getFirst_Name() const;
+    std::string getLast_Name() const;
+    long int getID() const;
+    long int getDoctor_ID() const;
+    std::string getBirthdate() const;
+    std::string getBlood() const;
+    std::string getDiagnosis() const;
+    std::string getAdmission() const;
+    std::string getDischarge() const;
 
     // Setters
 
@@ -47,9 +47,9 @@ public:
 
     // Special Functions
 
-    bool IsDischarged();
-    std::string Patient_Status();
-    void Print_Patient_Info();
+    bool IsDischarged() const;
+    std::string Patient_Status() const;
+    void Print_Patient_Info() const;
 };
 
 #endif /*PATIENT_H_*/
