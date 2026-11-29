@@ -30,7 +30,7 @@ ifstream file("doctors.txt");
         return;
     }
 
-    int count;
+    int count = 0;
     file >> count; // ">>" skips number of spaces and stops at the next one, so if theres extra spacing in a file it wont matter
     for(int i = 0; i<count; i++){
       string fn, ln;
@@ -46,7 +46,7 @@ ifstream file("doctors.txt");
       file >> years >> salary >> bonus;
 
       if(!file){
-        cerr<<"Error: Doctor.txt had badly formatted line"<<endl; //if we inputted in the wrong format, ex. putting letters where ID should be or viser versa.
+        cerr<<"Error: doctors.txt had badly formatted line"<<endl; //if we inputted in the wrong format, ex. putting letters where ID should be or vise versa.
         break;
       }
 
