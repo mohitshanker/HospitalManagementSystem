@@ -80,6 +80,16 @@ void Hospital::Show_Assigned_Doctor(long patientID) const{
 
 void Hospital::Show_Assigned_Patients(long doctorID) const{
     // TODO: print every patient with that Doctor_ID, or "no patients assigned"
+    bool found = false;
+    for(const Patient& p: *patients){
+        if(p.getDoctor_ID() == doctorID){
+            p.Print_Patient_Info();
+            found = true;
+        }
+    }
+    if(!found){
+        cout<<"This Doctor has no assigned patients at the moment"<<endl;
+    }
 }
 
 void Hospital::Append_Patient_To_File(const Patient& p){
