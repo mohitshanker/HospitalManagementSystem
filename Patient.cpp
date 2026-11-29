@@ -17,23 +17,23 @@ Patient::Patient(std::string a, std::string b, std::string c, std::string d, std
 
 // Getters
 
-std::string Patient::getFirst_Name() {return First_Name;}
+std::string Patient::getFirst_Name() const {return First_Name;}
 
-std::string Patient::getLast_Name() {return Last_Name;}
+std::string Patient::getLast_Name() const {return Last_Name;}
 
-long int Patient::getID() {return ID;}
+long int Patient::getID() const {return ID;}
 
-long int Patient::getDoctor_ID() {return Doctor_ID;}
+long int Patient::getDoctor_ID() const {return Doctor_ID;}
 
-std::string Patient::getBirthdate() {return Birthdate;}
+std::string Patient::getBirthdate() const {return Birthdate;}
 
-std::string Patient::getBlood() {return Blood;}
+std::string Patient::getBlood() const {return Blood;}
 
-std::string Patient::getDiagnosis() {return Diagnosis;}
+std::string Patient::getDiagnosis() const {return Diagnosis;}
 
-std::string Patient::getAdmission() {return Admission;}
+std::string Patient::getAdmission() const {return Admission;}
 
-std::string Patient::getDischarge() {return Discharge;}
+std::string Patient::getDischarge() const {return Discharge;}
 
 // Setters
 
@@ -51,7 +51,7 @@ void Patient::setID(long int h)
 
 void Patient::setDoctor_ID(long int i)
 {
-    if (i < 10000000 || i > 99999999) {
+    if ((i != -1) && (i < 10000000 || i > 99999999)) {
         throw std::string("Doctor ID is not 8 integers.");
     }
     Doctor_ID = i;
@@ -79,7 +79,7 @@ void Patient::setBirthdate(std::string c)
 
 void Patient::setBlood(std::string d)
 {
-    if (d != "A+" && d != "A-" && d != "B+" && d != "B-" && d != "AB+" && d != "AB-" && d != "O+" && d != "O-") {
+    if (d != "A+" && d != "A" && d != "A-" && d != "B+" && d != "B" && d != "B-" && d != "AB+" && d != "AB" && d != "AB-" && d != "O+" && d != "O" && d != "O-") {
         throw std::string("Wrong blood type.");
     }
     Blood = d;
@@ -129,7 +129,7 @@ void Patient::setDischarge(std::string g)
 
 // Special Functions
 
-bool Patient::IsDischarged()
+bool Patient::IsDischarged() const
 {
     if (Discharge != "-1") {
         return true;
@@ -138,7 +138,7 @@ bool Patient::IsDischarged()
     }
 }
 
-std::string Patient::Patient_Status()
+std::string Patient::Patient_Status() const
 {
     if (Diagnosis.find("critical") != std::string::npos || Diagnosis.find("Critical") != std::string::npos) {
         return "Critical";
@@ -149,7 +149,7 @@ std::string Patient::Patient_Status()
     }
 }
 
-void Patient::Print_Patient_Info()
+void Patient::Print_Patient_Info() const
 {
     std::cout << First_Name << "\t" << Last_Name << "\t" << ID << "\t" << Doctor_ID << "\t" << 
     Birthdate << "\t" << Blood << "\t" << Diagnosis << "\t" << Admission << "\t" << Discharge << std::endl;
