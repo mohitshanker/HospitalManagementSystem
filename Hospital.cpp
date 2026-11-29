@@ -7,17 +7,8 @@ using namespace std;
 Hospital::Hospital(){
     patients = new vector<Patient>;
     doctors = new vector<Doctor>;
-    // TODO: read patients.txt and doctors.txt, create a Patient/Doctor for each line,
-    // and push_back into the vectors.
-    // - Lecture 12 steps: ifstream file("patients.txt"); check if (!file) before reading;
-    //   read with >> (stops at spaces) and getline; file.close() at the end.
-    // - The diagnosis/specialty is in quotes and can contain spaces, so >> alone
-    //   won't read it in one piece.
-    // - Wrap each creation in try/catch so one bad line is reported and skipped
-    //   instead of crashing. Doctor throws invalid_argument and Patient throws
-    //   std::string, so use two catch blocks (Lecture 11: multiple catch blocks).
-    // NOTE: Patient's constructor order is (first, last, birthdate, blood, diagnosis,
-    // admission, discharge, id, doctorID), which is NOT the column order in the file.
+    Load_Doctors();
+    Load_Patients(); 
 }
 
 
@@ -26,6 +17,33 @@ Hospital::~Hospital(){
     patients = nullptr;
     delete doctors;
     doctors = nullptr;
+}
+
+
+
+void Hospital::Load_Doctors(){
+//Mohit: read doctors.txt
+
+
+}
+
+
+void Hospital::Load_Patients(){
+
+//Gautham: read patients.txt
+// TODO: read patients.txt, create a Patient for each line,
+//   and push_back into the vector.
+    // - Lecture 12 steps: ifstream file("patients.txt"); check if (!file) before reading;
+    //   read with >> (stops at spaces) and getline; file.close() at the end.
+    // - The diagnosis/specialty is in quotes and can contain spaces, so >> alone
+    //   won't read it in one piece.
+    // - Wrap each creation in try/catch so one bad line is reported and skipped
+    //   instead of crashing.  Patient throws
+    //   std::string, so use two catch blocks (Lecture 11: multiple catch blocks).
+    // NOTE: Patient's constructor order is (first, last, birthdate, blood, diagnosis,
+    // admission, discharge, id, doctorID), which is NOT the column order in the file.
+
+
 }
 
 void Hospital::Find_Oldest_Patient() const{
