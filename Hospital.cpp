@@ -2,6 +2,7 @@
 #include <iostream>
 #include <fstream>
 #include <stdexcept>
+#include <string>
 using namespace std;
 
 Hospital::Hospital(){
@@ -22,8 +23,41 @@ Hospital::~Hospital(){
 
 
 void Hospital::Load_Doctors(){
-//Mohit: read doctors.txt
 
+ifstream file("doctors.txt");
+    if(!file){ //if file didnt open, print error message. !file = file stream is in a bad state
+         cerr<<"Error: Could not open doctors.txt"<<endl;
+        return;
+    }
+
+    int count;
+    file >> count; // ">>" skips number of spaces and stops at the next one, so if theres extra spacing in a file it wont matter
+    for(int i = 0; i<count; i++){
+      string fn, ln;
+      long id;
+      int years;
+      double salary, bonus;
+
+      file >> fn >> ln >> id;
+
+      string beforeQuote, specialty;
+      getline(file, beforeQuote, '"'); //reads spaces until opening quote, throws them away
+      getline(file, specialty, '"'); //reads everything  up to closing quote: like Cardiology
+      file >> years >> salary >> bonus;
+
+      if(!file){
+        cerr<<"Error: Doctor.txt had badly formatted line"<<endl; //if we inputted in the wrong format, ex. putting letters where ID should be or viser versa.
+        break;
+      }
+
+      try{
+        Doctor d(id, fn, ln, specialty, years, salary, bonus);
+        doctors->push_back(d);
+      } catch(const invalid_argument& e){
+            cout<<"Skipped a doctor: "<<e.what()<<endl;
+      }
+    }
+    file.close();
 
 }
 
