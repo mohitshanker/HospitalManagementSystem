@@ -52,6 +52,16 @@ void Hospital::Show_Patient_by_ID(long id) const{
 
 void Hospital::Show_Doctor_by_ID(long id) const{
     // TODO: print that doctor, or a not-found message
+    bool found = false;
+    for(const Doctor& d: *doctors){
+        if(d.getDoctorID() == id){
+            d.Print_Doctor_Info();
+            found = true;
+        }
+    }
+    if(!found){
+        cout<<"No doctor has the provided ID"<<endl;
+    }
 }
 
 void Hospital::Show_Assigned_Doctor(long patientID) const{
