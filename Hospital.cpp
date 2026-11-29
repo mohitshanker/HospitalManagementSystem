@@ -7,17 +7,8 @@ using namespace std;
 Hospital::Hospital(){
     patients = new vector<Patient>;
     doctors = new vector<Doctor>;
-    // TODO: read patients.txt and doctors.txt, create a Patient/Doctor for each line,
-    // and push_back into the vectors.
-    // - Lecture 12 steps: ifstream file("patients.txt"); check if (!file) before reading;
-    //   read with >> (stops at spaces) and getline; file.close() at the end.
-    // - The diagnosis/specialty is in quotes and can contain spaces, so >> alone
-    //   won't read it in one piece.
-    // - Wrap each creation in try/catch so one bad line is reported and skipped
-    //   instead of crashing. Doctor throws invalid_argument and Patient throws
-    //   std::string, so use two catch blocks (Lecture 11: multiple catch blocks).
-    // NOTE: Patient's constructor order is (first, last, birthdate, blood, diagnosis,
-    // admission, discharge, id, doctorID), which is NOT the column order in the file.
+    Load_Doctors();
+    Load_Patients(); 
 }
 
 
@@ -26,6 +17,33 @@ Hospital::~Hospital(){
     patients = nullptr;
     delete doctors;
     doctors = nullptr;
+}
+
+
+
+void Hospital::Load_Doctors(){
+//Mohit: read doctors.txt
+
+
+}
+
+
+void Hospital::Load_Patients(){
+
+//Gautham: read patients.txt
+// TODO: read patients.txt, create a Patient for each line,
+//   and push_back into the vector.
+    // - Lecture 12 steps: ifstream file("patients.txt"); check if (!file) before reading;
+    //   read with >> (stops at spaces) and getline; file.close() at the end.
+    // - The diagnosis/specialty is in quotes and can contain spaces, so >> alone
+    //   won't read it in one piece.
+    // - Wrap each creation in try/catch so one bad line is reported and skipped
+    //   instead of crashing.  Patient throws
+    //   std::string, so use two catch blocks (Lecture 11: multiple catch blocks).
+    // NOTE: Patient's constructor order is (first, last, birthdate, blood, diagnosis,
+    // admission, discharge, id, doctorID), which is NOT the column order in the file.
+
+
 }
 
 void Hospital::Find_Oldest_Patient() const{
@@ -44,6 +62,16 @@ return 0;
 
 void Hospital::Doctors_By_Specialty(const string& specialty) const{
        // TODO: print the names of doctors whose getSpecialty() matches
+       bool found = false;
+       for(const Doctor& d: *doctors){
+           if(d.getSpecialty() == specialty){
+            cout<<d.getDocFirstName()<<" "<<d.getDocLastName()<<endl;
+            found = true;
+           }
+       }
+       if(!found){
+        cout<<"No doctors found with specialty: "<<specialty<<endl;
+       }
 }
 
 void Hospital::Show_Patient_by_ID(long id) const{
@@ -51,7 +79,17 @@ void Hospital::Show_Patient_by_ID(long id) const{
 }
 
 void Hospital::Show_Doctor_by_ID(long id) const{
-    // TODO: print that doctor, or a not-found message
+    bool found = false;
+    for(const Doctor& d: *doctors){ 
+        if(d.getDoctorID() == id){
+            d.Print_Doctor_Info();
+            found = true;
+            break; //stops once it finds a match in the loop since ID's are unique, it doesnt need to loop through every element once it finds one that matches
+        }
+    }
+    if(!found){
+        cout<<"No doctor has the provided ID"<<endl;
+    }
 }
 
 void Hospital::Show_Assigned_Doctor(long patientID) const{
@@ -60,6 +98,16 @@ void Hospital::Show_Assigned_Doctor(long patientID) const{
 
 void Hospital::Show_Assigned_Patients(long doctorID) const{
     // TODO: print every patient with that Doctor_ID, or "no patients assigned"
+    bool found = false;
+    for(const Patient& p: *patients){
+        if(p.getDoctor_ID() == doctorID){
+            p.Print_Patient_Info();
+            found = true;
+        }
+    }
+    if(!found){
+        cout<<"This Doctor has no assigned patients at the moment"<<endl;
+    }
 }
 
 void Hospital::Append_Patient_To_File(const Patient& p){

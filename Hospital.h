@@ -13,15 +13,15 @@ private:
     std::vector<Patient>* patients;
     std::vector<Doctor>* doctors;
 
+    void Load_Doctors(); //reads doctors.txt into *doctors
+    void Load_Patients(); //reads patients.txt into *patients
+
 public:
 
     Hospital(); //reads patients.txt and doctors.txt into the vectors
     ~Hospital(); //destructor
 
-    // Constructor
-
-    Hospital(std::vector<Patient()>*, std::vector<Doctor()>*);
-
+    
     // Member Functions
 
     void Find_Oldest_Patient() const; // const for all functions that just read the data
