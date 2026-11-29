@@ -44,6 +44,16 @@ return 0;
 
 void Hospital::Doctors_By_Specialty(const string& specialty) const{
        // TODO: print the names of doctors whose getSpecialty() matches
+       bool found = false;
+       for(const Doctor& d: *doctors){
+           if(d.getSpecialty() == specialty){
+            cout<<d.getDocFirstName()<<" "<<d.getDocLastName()<<endl;
+            found = true;
+           }
+       }
+       if(!found){
+        cout<<"No doctors found with specialty: "<<specialty<<endl;
+       }
 }
 
 void Hospital::Show_Patient_by_ID(long id) const{
@@ -51,12 +61,12 @@ void Hospital::Show_Patient_by_ID(long id) const{
 }
 
 void Hospital::Show_Doctor_by_ID(long id) const{
-    // TODO: print that doctor, or a not-found message
     bool found = false;
-    for(const Doctor& d: *doctors){
+    for(const Doctor& d: *doctors){ 
         if(d.getDoctorID() == id){
             d.Print_Doctor_Info();
             found = true;
+            break; //stops once it finds a match in the loop since ID's are unique, it doesnt need to loop through every element once it finds one that matches
         }
     }
     if(!found){
