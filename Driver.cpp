@@ -117,7 +117,7 @@ int main(){
 
 
 
-    Hospital h;
+    
 
     cout << "\n===== 3. Doctor and Patient methods =====" << endl;
     testDoctorAndPatient();
