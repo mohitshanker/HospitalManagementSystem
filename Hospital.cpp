@@ -212,6 +212,13 @@ void Hospital::Show_Assigned_Patients(long doctorID) const
 }
 
 void Hospital::Append_Patient_To_File(const Patient& p) {
+    for (const Patient &duplicateIDExists : *patients){
+        if (duplicateIDExists.getID() == p.getID())
+        {
+            cerr << "Error: a patient with " << p.getID() << " already exists" << endl;
+            return;
+        }
+    }
     patients->push_back(p);
     ofstream outFile("patients.txt");
 

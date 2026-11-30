@@ -71,9 +71,6 @@ void Patient::setBirthdate(std::string c)
     if ((c[5] == '4' || c[5] == '6' || c[5] == '9' || (c[4] == '1' && c[5] == '1')) && c[6] == '3' && c[7] == '1') {
         throw std::string("These months have don't have 31 days.");
     }
-    if (((c[4] == '0' && c[5] == '1') || c[5] == '3' || c[5] == '5' || c[5] == '7' || c[5] == '8' || (c[4] == '1' && c[5] == '0') || (c[4] == '1' && c[5] == '2')) && c[6] == '3' && c[7] == '0') {
-        throw std::string("These months have don't have 30 days.");
-    }
     Birthdate = c;
 }
 
@@ -101,9 +98,6 @@ void Patient::setAdmission(std::string f)
     if ((f[5] == '4' || f[5] == '6' || f[5] == '9' || (f[4] == '1' && f[5] == '1')) && f[6] == '3' && f[7] == '1') {
         throw std::string("These months have don't have 31 days.");
     }
-    if (((f[4] == '0' && f[5] == '1') || f[5] == '3' || f[5] == '5' || f[5] == '7' || f[5] == '8' || (f[4] == '1' && f[5] == '0') || (f[4] == '1' && f[5] == '2')) && f[6] == '3' && f[7] == '0') {
-        throw std::string("These months have don't have 30 days.");
-    }
     Admission = f;
 }
 
@@ -120,9 +114,6 @@ void Patient::setDischarge(std::string g)
     }
     if (g != "-1" && ((g[5] == '4' || g[5] == '6' || g[5] == '9' || (g[4] == '1' && g[5] == '1')) && g[6] == '3' && g[7] == '1')) {
         throw std::string("These months have don't have 31 days.");
-    }
-    if (g != "-1" && (((g[4] == '0' && g[5] == '1') || g[5] == '3' || g[5] == '5' || g[5] == '7' || g[5] == '8' || (g[4] == '1' && g[5] == '0') || (g[4] == '1' && g[5] == '2')) && g[6] == '3' && g[7] == '0')) {
-        throw std::string("These months have don't have 30 days.");
     }
     Discharge = g;
 }
