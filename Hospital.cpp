@@ -94,8 +94,8 @@ int Hospital::Count_In_Patients() const {
 return 0;
 }
 
-void Hospital::Doctors_By_Specialty(const string& specialty) const{
-       // TODO: print the names of doctors whose getSpecialty() matches
+void Hospital::Doctors_By_Specialty(const string& specialty) const{ // print the names of doctors whose getSpecialty() matches
+       
        bool found = false;
        for(const Doctor& d: *doctors){
            if(d.getSpecialty() == specialty){
@@ -130,8 +130,7 @@ void Hospital::Show_Assigned_Doctor(long patientID) const{
     // TODO: find the patient, then the doctor whose ID matches the patient's Doctor_ID
 }
 
-void Hospital::Show_Assigned_Patients(long doctorID) const{
-    // TODO: print every patient with that Doctor_ID, or "no patients assigned"
+void Hospital::Show_Assigned_Patients(long doctorID) const{ //print every patient with that Doctor_ID, or "no patients assigned"
     bool found = false;
     for(const Patient& p: *patients){
         if(p.getDoctor_ID() == doctorID){
@@ -153,5 +152,14 @@ void Hospital::Append_Patient_To_File(const Patient& p){
 void Hospital::Append_Doctor_To_File(const Doctor& d){
     // TODO: add d to the vector, then rewrite doctors.txt with the new count on line 1
     // (same column order and quotes around the specialty as the original file)
+
+
+   /* ofstream outFile("doctors.txt", ios::app); //open file in append mode
+
+    if(!outFile){
+        cerr<<"Error: File could not be opened"<<endl;
+        return;
+    } */
+
 
 }
