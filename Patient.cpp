@@ -112,16 +112,16 @@ void Patient::setDischarge(std::string g)
     if (g != "-1" && (g.size() < 8 || g.size() > 8)) {
         throw std::string("Birthdate does not respect YYYYMMDD format.");
     }
-    if ((g[4] != '0' && g[4] != '1') || (g[4] == '1' && g[5] != '0' && g[5] != '1' && g[5] != '2')) {
+    if (g != "-1" && ((g[4] != '0' && g[4] != '1') || (g[4] == '1' && g[5] != '0' && g[5] != '1' && g[5] != '2'))) {
         throw std::string("Month value is out of range.");
     }
-    if (g[4] == '0' && g[5] == '2' && g[6] != '0' && g[6] != '1' && g[6] != '2') {
+    if (g != "-1" && (g[4] == '0' && g[5] == '2' && g[6] != '0' && g[6] != '1' && g[6] != '2')) {
         throw std::string("February does not have more than 29 days.");
     }
-    if ((g[5] == '4' || g[5] == '6' || g[5] == '9' || (g[4] == '1' && g[5] == '1')) && g[6] == '3' && g[7] == '1') {
+    if (g != "-1" && ((g[5] == '4' || g[5] == '6' || g[5] == '9' || (g[4] == '1' && g[5] == '1')) && g[6] == '3' && g[7] == '1')) {
         throw std::string("These months have don't have 31 days.");
     }
-    if (((g[4] == '0' && g[5] == '1') || g[5] == '3' || g[5] == '5' || g[5] == '7' || g[5] == '8' || (g[4] == '1' && g[5] == '0') || (g[4] == '1' && g[5] == '2')) && g[6] == '3' && g[7] == '0') {
+    if (g != "-1" && (((g[4] == '0' && g[5] == '1') || g[5] == '3' || g[5] == '5' || g[5] == '7' || g[5] == '8' || (g[4] == '1' && g[5] == '0') || (g[4] == '1' && g[5] == '2')) && g[6] == '3' && g[7] == '0')) {
         throw std::string("These months have don't have 30 days.");
     }
     Discharge = g;
