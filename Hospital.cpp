@@ -66,38 +66,64 @@ void Hospital::Load_Doctors()
     file.close();
 }
 
-void Hospital::Load_Patients()
-{
 
-    // Gautham: read patients.txt
-    //  TODO: read patients.txt, create a Patient for each line,
-    //    and push_back into the vector.
-    //  - Lecture 12 steps: ifstream file("patients.txt"); check if (!file) before reading;
-    //    read with >> (stops at spaces) and getline; file.close() at the end.
-    //  - The diagnosis/specialty is in quotes and can contain spaces, so >> alone
-    //    won't read it in one piece.
-    //  - Wrap each creation in try/catch so one bad line is reported and skipped
-    //    instead of crashing.  Patient throws
-    //    std::string, so use two catch blocks (Lecture 11: multiple catch blocks).
-    //  NOTE: Patient's constructor order is (first, last, birthdate, blood, diagnosis,
-    //  admission, discharge, id, doctorID), which is NOT the column order in the file.
+void Hospital::Load_Patients(){
+    std::ifstream file("patients.txt");
+    if (!file) {
+        cerr << "Error: Could not open patients.txt";
+        return;
+    }
+
+    int count = 0;
+    file >> count;
+    for (int i = 0; i < count; i++) {
+        std::string First_Name, Last_Name, Birthdate, Blood, Diagnosis, Admission, Discharge;
+        long int ID, Doctor_ID;
+        
+        file >> First_Name >> Last_Name >> ID >> Doctor_ID >> Birthdate >> Blood;
+
+        std::string Beforequote;
+        getline(file, Beforequote, '\"');
+        getline(file, Diagnosis, '\"');
+        file >> Admission >> Discharge;
+
+        try {
+            Patient p(First_Name, Last_Name, Birthdate, Blood, Diagnosis, Admission, Discharge, ID, Doctor_ID);
+            (*patients).push_back(p);
+        } catch(const string& str) {
+            std::cout << "Skipped a patient: " << str << std::endl;
+        }
+    }
+    file.close();
 }
 
-void Hospital::Find_Oldest_Patient() const
-{
-    // TODO: find the earliest birthdate (YYYYMMDD strings compare correctly as text)
+void Hospital::Find_Oldest_Patient() const{
+    int z = 0;
+    for (int i = 0; i < (*patients).size(); i++) {
+        for (int j = 0; j < (*patients).size(); j++) {
+            if ((*patients)[i].getBirthdate() < (*patients)[j].getBirthdate()) {
+                z++;
+            }
+        }
+        if (z == (*patients).size()-1) {(*patients)[i].Print_Patient_Info();}
+        z = 0;
+    }
 }
 
-int Hospital::Count_Critical_Patients() const
-{
-    // TODO: count patients whose Patient_Status() is "Critical"
-    return 0;
+int Hospital::Count_Critical_Patients() const {
+    int j = 0;
+    for (int i = 0; i < (*patients).size(); i++) {
+        if ((*patients)[i].Patient_Status() == "Critical") {j++;}
+    }
+    return j;
 }
 
-int Hospital::Count_In_Patients() const
-{
-    // TODO: count patients who are not discharged (IsDischarged() is false)
-    return 0;
+int Hospital::Count_In_Patients() const {
+    int j = 0;
+    for (int i = 0; i < (*patients).size(); i++) {
+        if ((*patients)[i].IsDischarged() == false) {j++;}
+    }
+    return j;
 }
 
 void Hospital::Doctors_By_Specialty(const string &specialty) const
@@ -118,9 +144,18 @@ void Hospital::Doctors_By_Specialty(const string &specialty) const
     }
 }
 
-void Hospital::Show_Patient_by_ID(long id) const
-{
-    // TODO: print that patient, or "No patient has the provided ID"
+void Hospital::Show_Patient_by_ID(long int id) const{
+    bool found = false;
+    for(const Patient& d: *patients){ 
+        if(d.getID() == id){
+            d.Print_Patient_Info();
+            found = true;
+            break; //stops once it finds a match in the loop since ID's are unique, it doesnt need to loop through every element once it finds one that matches
+        }
+    }
+    if(!found){
+        cout<<"No patient has the provided ID"<<endl;
+    }
 }
 
 void Hospital::Show_Doctor_by_ID(long id) const
@@ -141,9 +176,22 @@ void Hospital::Show_Doctor_by_ID(long id) const
     }
 }
 
-void Hospital::Show_Assigned_Doctor(long patientID) const
-{
-    // TODO: find the patient, then the doctor whose ID matches the patient's Doctor_ID
+void Hospital::Show_Assigned_Doctor(long patientID) const{
+    bool found = false;
+    for(int i = 0; i < (*patients).size(); i++){
+        if((*patients)[i].getID() == patientID){
+            long int doctorID = (*patients)[i].getDoctor_ID();
+            for (int j = 0; j < (*doctors).size(); j++) {
+                if ((*doctors)[j].getDoctorID() == doctorID) {
+                    std::cout << (*doctors)[j].getDocFirstName() << " " << (*doctors)[j].getDocLastName() << std::endl;
+                    found = true; break;
+                }
+            }
+        }
+    }
+    if(!found){
+        cout<<"This Patient has no assigned doctor at the moment"<<endl;
+    }
 }
 
 void Hospital::Show_Assigned_Patients(long doctorID) const
@@ -163,10 +211,19 @@ void Hospital::Show_Assigned_Patients(long doctorID) const
     }
 }
 
-void Hospital::Append_Patient_To_File(const Patient &p)
-{
-    // TODO: add p to the vector, then rewrite patients.txt with the new count on line 1
-    // (same column order and quotes around the diagnosis as the original file)
+void Hospital::Append_Patient_To_File(const Patient& p) {
+    patients->push_back(p);
+    ofstream outFile("patients.txt");
+
+    if (!outFile) {
+        std::cerr << "Error: File could not be opened" << std::endl;
+        return;
+    }
+    outFile << patients->size() << std::endl;
+    for (const Patient& patient: *patients) {
+        outFile << patient.getFirst_Name() << " " << patient.getLast_Name() << " " << patient.getID() << " " << patient.getDoctor_ID() << " " << patient.getBirthdate() << " " << patient.getBlood() << " \"" << patient.getDiagnosis() << "\" " << patient.getAdmission() << " " << patient.getDischarge() << std::endl;
+    }
+    outFile.close();
 }
 
 void Hospital::Append_Doctor_To_File(const Doctor &d)

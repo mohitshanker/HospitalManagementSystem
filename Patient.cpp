@@ -109,7 +109,7 @@ void Patient::setAdmission(std::string f)
 
 void Patient::setDischarge(std::string g)
 {
-    if (g.size() < 8 || g.size() > 8) {
+    if (g != "-1" && (g.size() < 8 || g.size() > 8)) {
         throw std::string("Birthdate does not respect YYYYMMDD format.");
     }
     if ((g[4] != '0' && g[4] != '1') || (g[4] == '1' && g[5] != '0' && g[5] != '1' && g[5] != '2')) {
