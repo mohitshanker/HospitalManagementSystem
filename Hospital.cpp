@@ -2,6 +2,8 @@
 #include <iostream>
 #include <fstream>
 #include <stdexcept>
+#include "Doctor.cpp"
+#include "Patient.cpp"
 using namespace std;
 
 Hospital::Hospital(){
@@ -31,7 +33,7 @@ void Hospital::Load_Doctors(){
 void Hospital::Load_Patients(){
     std::ifstream file("patients.txt");
     if (!file) {
-        cerr << "Error: Could not open patients.txt"
+        cerr << "Error: Could not open patients.txt";
         return;
     }
 
@@ -39,14 +41,13 @@ void Hospital::Load_Patients(){
     file >> count;
     for (int i = 0; i < count; i++) {
         std::string First_Name, Last_Name, Birthdate, Blood, Diagnosis, Admission, Discharge;
-        long int ID, Doctor_ID, Birthdate1;
+        long int ID, Doctor_ID;
         
-        file >> First_Name >> Last_Name >> ID >> Doctor_ID >> Birthdate >> Blood
+        file >> First_Name >> Last_Name >> ID >> Doctor_ID >> Birthdate >> Blood;
 
         std::string Beforequote;
-        getline(file, Beforequote, '\"')
-        getline(file, Diagnosis, '\"')
-
+        getline(file, Beforequote, '\"');
+        getline(file, Diagnosis, '\"');
         file >> Admission >> Discharge;
 
         try {
@@ -60,21 +61,22 @@ void Hospital::Load_Patients(){
 }
 
 void Hospital::Find_Oldest_Patient() const{
-    int z = 0
+    int z = 0;
     for (int i = 0; i < (*patients).size(); i++) {
         for (int j = 0; j < (*patients).size(); j++) {
-            if ((*patients)[i].getBirthdate < (*patients)[j].getBirthdate) {
-                int z++;
+            if ((*patients)[i].getBirthdate() < (*patients)[j].getBirthdate()) {
+                z++;
             }
         }
-        if (z == (*patients).size()-1) {std::cout << (*patients)[i].Print_Patient_Info() << std::endl;}
+        if (z == (*patients).size()-1) {(*patients)[i].Print_Patient_Info();}
+        z = 0;
     }
 }
 
 int Hospital::Count_Critical_Patients() const {
     int j = 0;
     for (int i = 0; i < (*patients).size(); i++) {
-        if ((*patients)[i].Patient_Status == "Critical") {j++;}
+        if ((*patients)[i].Patient_Status() == "Critical") {j++;}
     }
     return j;
 }
@@ -82,7 +84,7 @@ int Hospital::Count_Critical_Patients() const {
 int Hospital::Count_In_Patients() const {
     int j = 0;
     for (int i = 0; i < (*patients).size(); i++) {
-        if ((*patients)[i].IsDischarged == false) {j++;}
+        if ((*patients)[i].IsDischarged() == false) {j++;}
     }
     return j;
 }
@@ -135,8 +137,8 @@ void Hospital::Show_Assigned_Doctor(long patientID) const{
         if((*patients)[i].getID() == patientID){
             long int doctorID = (*patients)[i].getDoctor_ID();
             for (int j = 0; j < (*doctors).size(); j++) {
-                if ((*doctors)[j].getDoctorID == doctorID) {
-                    std::cout << (*doctors)[j].getDocFirstName << " " << (*doctors)[j].getDocLastName << std::endl;
+                if ((*doctors)[j].getDoctorID() == doctorID) {
+                    std::cout << (*doctors)[j].getDocFirstName() << " " << (*doctors)[j].getDocLastName() << std::endl;
                     found = true; break;
                 }
             }
@@ -162,17 +164,18 @@ void Hospital::Show_Assigned_Patients(long doctorID) const{
 }
 
 void Hospital::Append_Patient_To_File(const Patient& p) {
-    ofstream outFile("patients.txt", std::ios::app);
+    patients->push_back(p);
+    ofstream outFile("patients.txt");
 
     if (!outFile) {
         std::cerr << "Error: File could not be opened" << std::endl;
         return;
     }
-
-    outFile << p.getFirst_Name() << " " << p.getLast_Name() << " " << p.getID() << " " << p.getDoctor_ID() << " " << p.getBirthdate() << " " << p.getBlood() << " \"" << p.getDiagnosis() << "\" " << p.getAdmission() << " " << p.getDischarge();
+    outFile << patients->size() << std::endl;
+    for (const Patient& patient: *patients) {
+        outFile << patient.getFirst_Name() << " " << patient.getLast_Name() << " " << patient.getID() << " " << patient.getDoctor_ID() << " " << patient.getBirthdate() << " " << patient.getBlood() << " \"" << patient.getDiagnosis() << "\" " << patient.getAdmission() << " " << patient.getDischarge() << std::endl;
+    }
     outFile.close();
-    // TODO: add p to the vector, then rewrite patients.txt with the new count on line 1
-    // (same column order and quotes around the diagnosis as the original file)
 }
 
 void Hospital::Append_Doctor_To_File(const Doctor& d){
